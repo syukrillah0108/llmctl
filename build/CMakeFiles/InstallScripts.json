@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/pengguna/Documents/llmctl/build/cmake_install.cmake",
+		"/home/pengguna/Documents/llmctl/build/third_party/ftxui/cmake_install.cmake",
+		"/home/pengguna/Documents/llmctl/build/third_party/ftxui/examples/cmake_install.cmake",
+		"/home/pengguna/Documents/llmctl/build/third_party/ftxui/doc/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

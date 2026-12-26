@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/llmctl.dir/link.d CMakeFiles/llmctl.dir/src/main.cpp.o -o llmctl  third_party/ftxui/libftxui-screen.a third_party/ftxui/libftxui-dom.a third_party/ftxui/libftxui-component.a third_party/ftxui/libftxui-dom.a third_party/ftxui/libftxui-screen.a

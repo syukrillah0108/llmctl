@@ -1,0 +1,15 @@
+# Cross-compile llmctl.exe (Windows x64) dari Linux dengan llvm-mingw atau mingw-w64.
+#   cmake -S . -B build-win -DCMAKE_TOOLCHAIN_FILE=windows/toolchain-mingw.cmake -DMINGW_ROOT=/path/ke/llvm-mingw
+set(CMAKE_SYSTEM_NAME Windows)
+set(CMAKE_SYSTEM_PROCESSOR x86_64)
+set(MINGW_ROOT "" CACHE PATH "Folder toolchain (kosong = cari di PATH)")
+list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES MINGW_ROOT)
+if(MINGW_ROOT)
+  set(_bin "${MINGW_ROOT}/bin/")
+endif()
+set(CMAKE_C_COMPILER "${_bin}x86_64-w64-mingw32-gcc")
+set(CMAKE_CXX_COMPILER "${_bin}x86_64-w64-mingw32-g++")
+set(CMAKE_RC_COMPILER "${_bin}x86_64-w64-mingw32-windres")
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)

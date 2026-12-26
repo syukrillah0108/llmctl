@@ -1,0 +1,2 @@
+/usr/local/bin/llmctl
+/usr/local/share/llmctl/llm-backend.sh
