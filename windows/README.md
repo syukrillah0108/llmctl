@@ -7,7 +7,9 @@ terminal. Butuh Windows 10 (versi 1809 ke atas) atau Windows 11, 64-bit.
 
 PASANG
 ------
-1. Klik kanan file ZIP > "Extract All...". Jangan dijalankan dari dalam ZIP.
+1. Klik kanan llmctl-<versi>-windows-x64.zip > "Extract All...". Jangan
+   dijalankan dari dalam ZIP. (Kalau mengambil seluruh proyek dari GitHub, tidak
+   perlu mengekstrak ZIP itu: langsung jalankan windows\install.cmd.)
 2. Buka folder hasil ekstrak, lalu pilih salah satu:
 
    - Klik dua kali install.cmd
@@ -86,6 +88,8 @@ LOKASI FILE
 KALAU ADA MASALAH
 -----------------
 - "llmctl" tidak dikenali: tutup terminal, buka yang baru.
+- "llmctl.exe tidak ditemukan" saat memasang: ZIP belum diekstrak seluruhnya,
+  atau antivirus menghapusnya (Windows Security > Protection history).
 - Server gagal menyala: menu Server > "Lihat log". Pesan errornya juga tampil
   saat menjalankan "llmctl start".
 - VRAM atau RAM tidak cukup: pilih model lebih kecil, atau kecilkan konteks di

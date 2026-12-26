@@ -65,7 +65,7 @@ if ($Uninstall) {
 if (-not [Environment]::Is64BitOperatingSystem) { Die 'Butuh Windows 64-bit.' }
 if ([Environment]::OSVersion.Version.Build -lt 17763) { Die 'Butuh Windows 10 versi 1809 atau lebih baru.' }
 
-# Sumber: paket ZIP (semua file di satu folder) atau folder proyek (windows\, backend\, build-win\)
+# Sumber: paket ZIP (semua file di satu folder) atau folder proyek (windows\, backend\, build-win\ atau dist\)
 $root = Split-Path $PSScriptRoot -Parent
 $src = @{
     'llmctl.exe'        = @("$PSScriptRoot\llmctl.exe", "$root\build-win\llmctl.exe")
@@ -74,10 +74,29 @@ $src = @{
     'BACA-DULU.txt'     = @("$PSScriptRoot\BACA-DULU.txt", "$PSScriptRoot\README.md")
     'LICENSE-FTXUI.txt' = @("$PSScriptRoot\LICENSE-FTXUI.txt", "$root\third_party\ftxui\LICENSE")
 }
+# Folder proyek hasil clone / unduhan GitHub: exe hanya ada di dalam ZIP di dist\
+$tmp = $null
+if (-not @($src['llmctl.exe'] | Where-Object { Test-Path -LiteralPath $_ }).Count) {
+    $zip = Get-ChildItem -LiteralPath "$root\dist" -Filter 'llmctl-*-windows-x64.zip' -ErrorAction SilentlyContinue |
+        Sort-Object { [version]($_.Name -replace '^llmctl-([0-9.]+)-.*$', '$1') } | Select-Object -Last 1
+    if ($zip) {
+        Info "Mengekstrak $($zip.FullName)"
+        $tmp = Join-Path ([IO.Path]::GetTempPath()) "llmctl-pasang-$PID"
+        if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force }
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        [IO.Compression.ZipFile]::ExtractToDirectory($zip.FullName, $tmp)
+        $pkg = Split-Path (Get-ChildItem -LiteralPath $tmp -Recurse -Filter 'llm-backend.ps1' | Select-Object -First 1).FullName -Parent
+        foreach ($f in $FILES) { $src[$f] = @("$pkg\$f") }   # semua dari paket yang sama supaya versinya cocok
+    }
+}
 $from = @{}
 foreach ($f in $FILES) {
     $from[$f] = $src[$f] | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-    if (-not $from[$f] -and $f -match '^llm') { Die "$f tidak ditemukan. Ekstrak semua isi file ZIP dulu, lalu jalankan lagi." }
+    if (-not $from[$f] -and $f -match '^llm') {
+        Info "Dicari di: $($src[$f] -join ' ; ')"
+        Info 'Penyebab yang mungkin: ZIP belum diekstrak seluruhnya, atau antivirus menghapus file ini (cek Windows Security > Protection history).'
+        Die "$f tidak ditemukan. Ekstrak semua isi llmctl-<versi>-windows-x64.zip, lalu jalankan install.cmd di folder hasilnya."
+    }
 }
 
 Write-Host "`n==> Memasang llmctl ke $DEST" -ForegroundColor Cyan
@@ -94,6 +113,7 @@ foreach ($f in $FILES) {
     Unblock-File -LiteralPath $to -ErrorAction SilentlyContinue
 }
 Remove-Item -LiteralPath $bak -Force -ErrorAction SilentlyContinue
+if ($tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
 
 $ver = ''
 try { $ver = @(& $exe --version)[0] } catch { }

@@ -19,11 +19,13 @@ llmctl
 
 ### Windows 10/11
 
-Ekstrak `llmctl-1.1.1-windows-x64.zip`, buka PowerShell atau cmd di folder hasil ekstrak, lalu:
+Dari clone atau unduhan repo ini, buka PowerShell atau cmd di folder proyek, lalu:
 
 ```powershell
-.\install.cmd
+.\windows\install.cmd
 ```
+
+Tanpa repo: cukup ekstrak `dist/llmctl-1.1.1-windows-x64.zip`, lalu jalankan `.\install.cmd` di folder hasilnya.
 
 Buka terminal baru, ketik `llmctl`, lalu pilih **Jalankan semua sisa** di menu Setup awal. Tidak butuh hak admin, kecuali untuk firewall dan Visual C++ Runtime (lewat jendela UAC). llama.cpp diambil dari rilis resmi: CUDA untuk NVIDIA, Vulkan untuk AMD/Intel, atau CPU. Panduan lengkap: [windows/README.md](windows/README.md).
 
